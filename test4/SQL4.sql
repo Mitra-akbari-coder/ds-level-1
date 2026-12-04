@@ -1,0 +1,13 @@
+﻿USE sale
+
+SELECT TOP 5
+    mer.PROVINCENAME,
+    tr.TRANDATE,
+    tr.AMOUNT
+FROM tb_transactions tr
+INNER JOIN tb_merchants mer
+    ON tr.TERMINALNO = mer.TERMINAL_NO
+WHERE tr.AMOUNT > 0
+    AND mer.PROVINCENAME = N'آذربايجان شرقي'
+    AND tr.TRANDATE BETWEEN '14011201' AND '14011229'
+ORDER BY tr.AMOUNT ASC
